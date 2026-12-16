@@ -5,278 +5,294 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sharanagouda Biradar | Resume</title>
   <meta name="description" content="Resume of Sharanagouda Biradar: education, skills, projects, experience and certifications.">
-  <link rel="icon" href="images/profile.jpg">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="Sharanagouda Biradar">
   <link rel="canonical" href="https://sharanagoudabiradar.github.io/resume.html">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Sharanagouda Biradar | Resume">
-  <meta property="og:description" content="Education, skills, projects and certifications of Sharanagouda Biradar, B.E. CSE student at BIT Bengaluru.">
-  <meta property="og:url" content="https://sharanagoudabiradar.github.io/resume.html">
-  <meta property="og:image" content="https://sharanagoudabiradar.github.io/images/profile.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&family=Dancing+Script:wght@600&display=swap">
+  <link rel="icon" href="images/profile.jpg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<script>try { if (localStorage.getItem("theme") === "light") document.body.classList.add("light"); } catch (e) {}</script>
 
-<header class="navbar">
-  <nav class="container" aria-label="Main">
-    <a href="index.html" class="logo">Sharanagouda<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="resume.html">Resume</a></li>
-      <li><a href="biodata.html">Bio-data</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <button class="icon-btn theme-toggle" aria-label="Switch light/dark theme">☀️</button>
-      <button class="icon-btn menu-toggle" aria-label="Open menu">☰</button>
+  <!-- navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Sharanagouda<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <button class="icon-btn" id="themeBtn" title="Change theme"><i class="fa-solid fa-sun"></i></button>
+        <button class="icon-btn" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
     </div>
-  </nav>
-</header>
+  </header>
 
-<main>
   <div class="page-header">
     <div class="container">
-      <p class="breadcrumb"><a href="index.html">Home</a> / Resume</p>
+      <a href="index.html" class="small-link">Home</a> <span class="small-link">/ Resume</span>
       <h1>Sharanagouda Biradar</h1>
-      <p class="muted">B.E. Computer Science &amp; Engineering Student · Aspiring Software Developer · AI &amp; Web Development Enthusiast</p>
-      <p class="muted">✉️ sharanagoudabiradar15@gmail.com &nbsp;·&nbsp; 📞 +91 74837 86251 &nbsp;·&nbsp; 📍 Bengaluru, Karnataka</p>
-      <div class="page-actions">
-        <button class="btn btn-primary" id="printBtn">⬇ Download / Print Resume</button>
+      <p class="muted">B.E. Computer Science &amp; Engineering Student | Aspiring Software Developer | AI &amp; Web Development Enthusiast</p>
+      <p class="muted">
+        <i class="fa-solid fa-envelope"></i> sharanagoudabiradar15@gmail.com &nbsp;
+        <i class="fa-solid fa-phone"></i> +91 74837 86251 &nbsp;
+        <i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka
+      </p>
+      <div class="buttons">
+        <button class="btn btn-primary" id="printBtn"><i class="fa-solid fa-download"></i> Download / Print Resume</button>
         <a href="contact.html" class="btn btn-outline">Contact Me</a>
       </div>
     </div>
   </div>
 
-  <!-- ===== Career objective ===== -->
+  <!-- objective -->
   <section>
     <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">Objective</span><h2>Career Objective</h2></div>
-      <div class="card reveal" style="max-width:860px;margin:0 auto">
-        <p style="margin:0">To start my career as a software developer in an organisation where I can apply my skills in full-stack web development, artificial intelligence and problem-solving, keep learning emerging technologies, and contribute to building reliable real-world applications.</p>
+      <div class="section-title fade">
+        <span>Objective</span>
+        <h2>Career Objective</h2>
+      </div>
+      <div class="card fade" style="max-width: 850px; margin: 0 auto;">
+        <p style="margin: 0;">To start my career as a software developer in an organisation where I can use my skills in full-stack web development, artificial intelligence and problem-solving, keep learning new technologies, and help build useful real-world applications.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== Education ===== -->
-  <section id="education" class="section-alt">
+  <!-- education -->
+  <section class="section-alt" id="education">
     <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">Academics</span><h2>Education</h2></div>
+      <div class="section-title fade">
+        <span>Academics</span>
+        <h2>Education</h2>
+      </div>
+
       <div class="timeline">
-        <div class="tl-item reveal">
-          <div class="card">
-            <div class="tl-head"><h3>B.E. in Computer Science &amp; Engineering</h3><span class="pill">2024 – 2028</span></div>
-            <p class="tl-sub">Bangalore Institute of Technology (BIT), Bengaluru · Visvesvaraya Technological University (VTU)</p>
-            <p style="margin:0">Currently in 5th Semester (3rd Year) · CGPA <span class="score">8.24</span> up to 4th semester · 1st semester SGPA <span class="score">9.15</span></p>
+        <div class="card fade">
+          <div class="card-top">
+            <h3>B.E. in Computer Science &amp; Engineering</h3>
+            <span class="pill">2024 - 2028</span>
           </div>
+          <p class="muted">Bangalore Institute of Technology (BIT), Bengaluru | Visvesvaraya Technological University (VTU)</p>
+          <p style="margin: 0;">Currently in 5th Semester | CGPA <span class="score">8.24</span> (up to 4th sem) | 1st sem SGPA <span class="score">9.15</span></p>
         </div>
-        <div class="tl-item reveal">
-          <div class="card">
-            <div class="tl-head"><h3>Pre-University Course (PUC / 12th) – Science</h3><span class="pill">2022 – 2024</span></div>
-            <p class="tl-sub">Tungal Independent Science College</p>
-            <p style="margin:0">Percentage: <span class="score">95.16%</span></p>
+
+        <div class="card fade">
+          <div class="card-top">
+            <h3>PUC (12th) - Science</h3>
+            <span class="pill">2022 - 2024</span>
           </div>
+          <p class="muted">Tungal Independent Science College</p>
+          <p style="margin: 0;">Percentage: <span class="score">95.16%</span></p>
         </div>
-        <div class="tl-item reveal">
-          <div class="card">
-            <div class="tl-head"><h3>SSLC (10th Standard)</h3><span class="pill">2021 – 2022</span></div>
-            <p class="tl-sub">Kalpavruksha High School</p>
-            <p style="margin:0">Percentage: <span class="score">98.88%</span></p>
+
+        <div class="card fade">
+          <div class="card-top">
+            <h3>SSLC (10th)</h3>
+            <span class="pill">2021 - 2022</span>
           </div>
+          <p class="muted">Kalpavruksha High School</p>
+          <p style="margin: 0;">Percentage: <span class="score">98.88%</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Skills ===== -->
+  <!-- skills -->
   <section id="skills">
     <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">What I know</span><h2>Technical Skills</h2></div>
+      <div class="section-title fade">
+        <span>What I know</span>
+        <h2>Technical Skills</h2>
+      </div>
 
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="lang">Programming Languages</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="languages">Programming Languages</button>
         <button class="tab-btn" data-tab="web">Web Technologies</button>
         <button class="tab-btn" data-tab="tools">Tools &amp; Software</button>
         <button class="tab-btn" data-tab="soft">Soft Skills</button>
       </div>
 
-      <div class="tab-panel active" id="tab-lang">
-        <div class="skill" data-pct="75"><div class="skill-head"><span>C</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="80"><div class="skill-head"><span>C++</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>Java</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>Python</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="65"><div class="skill-head"><span>JavaScript</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>SQL</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
+      <div class="skill-box active" id="languages">
+        <div class="skill" data-percent="75"><div class="skill-name"><span>C</span><span>75%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="80"><div class="skill-name"><span>C++</span><span>80%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>Java</span><span>75%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>Python</span><span>75%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="65"><div class="skill-name"><span>JavaScript</span><span>65%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>SQL</span><span>75%</span></div><div class="bar"><div></div></div></div>
       </div>
 
-      <div class="tab-panel" id="tab-web">
-        <div class="skill" data-pct="85"><div class="skill-head"><span>HTML</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="80"><div class="skill-head"><span>CSS</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="65"><div class="skill-head"><span>React.js</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="65"><div class="skill-head"><span>Node.js</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="60"><div class="skill-head"><span>Express.js</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="70"><div class="skill-head"><span>REST APIs</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
+      <div class="skill-box" id="web">
+        <div class="skill" data-percent="85"><div class="skill-name"><span>HTML</span><span>85%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="80"><div class="skill-name"><span>CSS</span><span>80%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="65"><div class="skill-name"><span>React.js</span><span>65%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="65"><div class="skill-name"><span>Node.js</span><span>65%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="60"><div class="skill-name"><span>Express.js</span><span>60%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="70"><div class="skill-name"><span>REST APIs</span><span>70%</span></div><div class="bar"><div></div></div></div>
       </div>
 
-      <div class="tab-panel" id="tab-tools">
-        <div class="skill" data-pct="90"><div class="skill-head"><span>VS Code</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>Git &amp; GitHub</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="70"><div class="skill-head"><span>Jira</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="80"><div class="skill-head"><span>Antigravity IDE</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="70"><div class="skill-head"><span>Linux / Ubuntu</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>NS2 Network Simulator</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="55"><div class="skill-head"><span>Ollama &amp; MCP</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="50"><div class="skill-head"><span>AWS Cloud Fundamentals</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
+      <div class="skill-box" id="tools">
+        <div class="skill" data-percent="90"><div class="skill-name"><span>VS Code</span><span>90%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>Git &amp; GitHub</span><span>75%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="70"><div class="skill-name"><span>Jira</span><span>70%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="80"><div class="skill-name"><span>Antigravity IDE</span><span>80%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="70"><div class="skill-name"><span>Linux / Ubuntu</span><span>70%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>NS2 Network Simulator</span><span>75%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="55"><div class="skill-name"><span>Ollama &amp; MCP</span><span>55%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="50"><div class="skill-name"><span>AWS Cloud Fundamentals</span><span>50%</span></div><div class="bar"><div></div></div></div>
       </div>
 
-      <div class="tab-panel" id="tab-soft">
-        <div class="skill" data-pct="85"><div class="skill-head"><span>Problem-solving</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="85"><div class="skill-head"><span>Teamwork</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="80"><div class="skill-head"><span>Adaptability</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>Communication</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
-        <div class="skill" data-pct="75"><div class="skill-head"><span>Time management</span><span class="pct"></span></div><div class="bar"><div class="bar-fill"></div></div></div>
+      <div class="skill-box" id="soft">
+        <div class="skill" data-percent="85"><div class="skill-name"><span>Problem-solving</span><span>85%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="85"><div class="skill-name"><span>Teamwork</span><span>85%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="80"><div class="skill-name"><span>Adaptability</span><span>80%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>Communication</span><span>75%</span></div><div class="bar"><div></div></div></div>
+        <div class="skill" data-percent="75"><div class="skill-name"><span>Time management</span><span>75%</span></div><div class="bar"><div></div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Projects ===== -->
-  <section id="projects" class="section-alt">
+  <!-- projects -->
+  <section class="section-alt" id="projects">
     <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">What I've built</span><h2>Projects</h2></div>
+      <div class="section-title fade">
+        <span>What I've built</span>
+        <h2>Projects</h2>
+      </div>
+
       <div class="projects">
-        <article class="card project reveal">
-          <div class="p-icon">🏥</div>
+        <div class="card project fade">
+          <i class="fa-solid fa-hospital"></i>
           <h3>SmartQueue</h3>
-          <div class="p-type">Full-stack · Team project (4 members)</div>
-          <p>A hospital appointment booking platform. Patients can find nearby hospitals, search for specialist doctors, book appointments and manage queues digitally.</p>
-          <div class="more">
-            <ul>
-              <li>Hospital search and doctor verification</li>
-              <li>JWT authentication and appointment booking</li>
-              <li>Digital queue management with notifications</li>
-              <li>Admin dashboard; Razorpay payments in test mode</li>
-            </ul>
-          </div>
-          <button class="toggle-more">Show features ▾</button>
-          <div class="tags"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span><span class="tag">JWT</span><span class="tag">Razorpay</span></div>
-        </article>
+          <p class="type">Full-stack | Team project (4 members)</p>
+          <p>A hospital appointment booking website. Patients can find nearby hospitals, search for doctors, book appointments and manage the queue online.</p>
+          <ul class="more">
+            <li>Hospital search and doctor verification</li>
+            <li>JWT login and appointment booking</li>
+            <li>Queue management with notifications</li>
+            <li>Admin dashboard and Razorpay (test mode) payments</li>
+          </ul>
+          <button class="more-btn">Show features</button>
+          <div class="tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>JWT</span><span>Razorpay</span></div>
+        </div>
 
-        <article class="card project reveal">
-          <div class="p-icon">🎙️</div>
+        <div class="card project fade">
+          <i class="fa-solid fa-microphone"></i>
           <h3>Nova</h3>
-          <div class="p-type">AI · Desktop voice assistant</div>
-          <p>An intelligent desktop voice assistant that does everyday tasks by voice: opening applications, retrieving information and answering questions.</p>
-          <div class="more">
-            <ul>
-              <li>Speech-to-text with SpeechRecognition</li>
-              <li>Spoken replies with pyttsx3</li>
-              <li>Question answering through the Groq API</li>
-            </ul>
-          </div>
-          <button class="toggle-more">Show features ▾</button>
-          <div class="tags"><span class="tag">Python</span><span class="tag">SpeechRecognition</span><span class="tag">pyttsx3</span><span class="tag">Groq API</span></div>
-        </article>
+          <p class="type">AI | Desktop voice assistant</p>
+          <p>A desktop voice assistant that does everyday tasks by voice, like opening applications, getting information and answering questions.</p>
+          <ul class="more">
+            <li>Speech to text using SpeechRecognition</li>
+            <li>Talks back using pyttsx3</li>
+            <li>Answers questions using the Groq API</li>
+          </ul>
+          <button class="more-btn">Show features</button>
+          <div class="tags"><span>Python</span><span>SpeechRecognition</span><span>pyttsx3</span><span>Groq API</span></div>
+        </div>
 
-        <article class="card project reveal">
-          <div class="p-icon">📚</div>
+        <div class="card project fade">
+          <i class="fa-solid fa-book"></i>
           <h3>LibraryMate</h3>
-          <div class="p-type">AI · Library assistant</div>
-          <p>An AI college library assistant that searches books by genre, checks availability and gives library timings through tool-based interactions.</p>
-          <div class="more">
-            <ul>
-              <li>Runs a local LLM (Qwen 2.5) through Ollama</li>
-              <li>Library tools exposed with the Model Context Protocol</li>
-              <li>Answers in natural language from live tool results</li>
-            </ul>
-          </div>
-          <button class="toggle-more">Show features ▾</button>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">Qwen 2.5</span><span class="tag">MCP</span></div>
-        </article>
+          <p class="type">AI | Library assistant</p>
+          <p>An AI assistant for the college library. It searches books by genre, checks if a book is available and tells the library timings.</p>
+          <ul class="more">
+            <li>Runs a local LLM (Qwen 2.5) with Ollama</li>
+            <li>Library tools made with the Model Context Protocol</li>
+            <li>Gives answers in simple language</li>
+          </ul>
+          <button class="more-btn">Show features</button>
+          <div class="tags"><span>Python</span><span>Ollama</span><span>Qwen 2.5</span><span>MCP</span></div>
+        </div>
 
-        <article class="card project reveal">
-          <div class="p-icon">🏎️</div>
+        <div class="card project fade">
+          <i class="fa-solid fa-flag-checkered"></i>
           <h3>AI-Powered F1 Racing Game</h3>
-          <div class="p-type">Game · AI</div>
-          <p>A racing game with AI-controlled cars, waypoint-based navigation and a manual driving mode.</p>
-          <div class="more">
-            <ul>
-              <li>AI opponents that follow waypoints around the track</li>
-              <li>Manual driving mode for the player</li>
-              <li>Track and waypoint data stored in JSON</li>
-            </ul>
-          </div>
-          <button class="toggle-more">Show features ▾</button>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">JSON</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Experience ===== -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">Hands-on work</span><h2>Experience</h2></div>
-      <div class="timeline">
-        <div class="tl-item reveal">
-          <div class="card exp">
-            <div class="tl-head"><h3>Academic Project – SmartQueue</h3><span class="pill">Team of 4</span></div>
-            <p class="tl-sub">Full-stack developer · Bangalore Institute of Technology</p>
-            <ul>
-              <li>Worked with a four-member team to build a hospital appointment booking platform.</li>
-              <li>Worked on full-stack development and real-world problem-solving.</li>
-              <li>Used Jira for project planning, task management and team collaboration.</li>
-              <li>Gained practical experience in authentication, API integration and database management.</li>
-            </ul>
-          </div>
+          <p class="type">Game | AI</p>
+          <p>A racing game with AI-controlled cars that follow waypoints, and a manual driving mode for the player.</p>
+          <ul class="more">
+            <li>AI cars follow waypoints around the track</li>
+            <li>Manual driving mode</li>
+            <li>Track and waypoint data saved in JSON</li>
+          </ul>
+          <button class="more-btn">Show features</button>
+          <div class="tags"><span>Python</span><span>Pygame</span><span>JSON</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Certifications ===== -->
-  <section id="certifications" class="section-alt">
+  <!-- experience -->
+  <section id="experience">
     <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">Learning</span><h2>Certifications</h2></div>
-      <div class="certs">
-        <div class="card cert reveal"><span class="ic">☁️</span><div><h4>AWS SimuLearn: Cloud Computing Essentials</h4><small>Amazon Web Services · Nov 2026</small></div></div>
-        <div class="card cert reveal"><span class="ic">🧠</span><div><h4>Problem Solving (Basic)</h4><small>HackerRank</small></div></div>
-        <div class="card cert reveal"><span class="ic">🗄️</span><div><h4>SQL (Basic)</h4><small>HackerRank</small></div></div>
-        <div class="card cert reveal"><span class="ic">🐍</span><div><h4>Python Fundamentals</h4><small>Infosys Springboard</small></div></div>
-        <div class="card cert reveal"><span class="ic">💻</span><div><h4>C Programming</h4><small>Infosys Springboard</small></div></div>
-        <div class="card cert reveal"><span class="ic">📊</span><div><h4>Data Analytics</h4><small>Google Cloud</small></div></div>
-        <div class="card cert reveal"><span class="ic">🤖</span><div><h4>Getting Started with Artificial Intelligence</h4><small>IBM SkillsBuild</small></div></div>
+      <div class="section-title fade">
+        <span>Hands-on work</span>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="card fade">
+          <div class="card-top">
+            <h3>Academic Project - SmartQueue</h3>
+            <span class="pill">Team of 4</span>
+          </div>
+          <p class="muted">Full-stack developer | Bangalore Institute of Technology</p>
+          <ul>
+            <li>Worked in a team of four to build a hospital appointment booking website.</li>
+            <li>Worked on both front end and back end.</li>
+            <li>Used Jira for planning, tasks and team work.</li>
+            <li>Learned about authentication, API integration and databases.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Achievements ===== -->
+  <!-- certifications -->
+  <section class="section-alt" id="certifications">
+    <div class="container">
+      <div class="section-title fade">
+        <span>Learning</span>
+        <h2>Certifications</h2>
+      </div>
+
+      <div class="certs">
+        <div class="card cert fade"><i class="fa-brands fa-aws"></i><div><h4>AWS SimuLearn: Cloud Computing Essentials</h4><small>Amazon Web Services | Nov 2026</small></div></div>
+        <div class="card cert fade"><i class="fa-brands fa-hackerrank"></i><div><h4>Problem Solving (Basic)</h4><small>HackerRank</small></div></div>
+        <div class="card cert fade"><i class="fa-solid fa-database"></i><div><h4>SQL (Basic)</h4><small>HackerRank</small></div></div>
+        <div class="card cert fade"><i class="fa-brands fa-python"></i><div><h4>Python Fundamentals</h4><small>Infosys Springboard</small></div></div>
+        <div class="card cert fade"><i class="fa-solid fa-code"></i><div><h4>C Programming</h4><small>Infosys Springboard</small></div></div>
+        <div class="card cert fade"><i class="fa-brands fa-google"></i><div><h4>Data Analytics</h4><small>Google Cloud</small></div></div>
+        <div class="card cert fade"><i class="fa-solid fa-brain"></i><div><h4>Getting Started with Artificial Intelligence</h4><small>IBM SkillsBuild</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- achievements -->
   <section id="achievements">
     <div class="container">
-      <div class="section-title reveal"><span class="eyebrow">Milestones</span><h2>Academic Achievements</h2></div>
+      <div class="section-title fade">
+        <span>Milestones</span>
+        <h2>Achievements</h2>
+      </div>
+
       <ul class="achievements">
-        <li class="reveal"><span class="trophy">🏆</span><span>Scored <b>98.88%</b> in SSLC (10th Standard).</span></li>
-        <li class="reveal"><span class="trophy">🥇</span><span>Scored <b>95.16%</b> in PUC (12th Science).</span></li>
-        <li class="reveal"><span class="trophy">⭐</span><span>Achieved <b>9.15 SGPA</b> in the first semester of B.E.</span></li>
-        <li class="reveal"><span class="trophy">📈</span><span>Overall CGPA of <b>8.24</b> up to the fourth semester.</span></li>
-        <li class="reveal"><span class="trophy">🚀</span><span>Built several projects in artificial intelligence and web development.</span></li>
+        <li class="fade"><i class="fa-solid fa-trophy"></i> Scored <b>98.88%</b> in SSLC (10th).</li>
+        <li class="fade"><i class="fa-solid fa-medal"></i> Scored <b>95.16%</b> in PUC (12th Science).</li>
+        <li class="fade"><i class="fa-solid fa-star"></i> Got <b>9.15 SGPA</b> in the first semester of B.E.</li>
+        <li class="fade"><i class="fa-solid fa-chart-line"></i> Overall CGPA of <b>8.24</b> up to the fourth semester.</li>
+        <li class="fade"><i class="fa-solid fa-rocket"></i> Built many projects in AI and web development.</li>
       </ul>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="container">
-    <p>© <span class="year"></span> Sharanagouda Biradar · Built with HTML, CSS, JavaScript &amp; jQuery</p>
-  </div>
-</footer>
+  <footer>
+    <p>&copy; <span id="year"></span> Sharanagouda Biradar | Made with HTML, CSS, JavaScript and jQuery</p>
+  </footer>
 
-<button id="toTop" aria-label="Back to top">↑</button>
-<div class="toast" role="status"></div>
+  <button id="topBtn" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="js/main.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

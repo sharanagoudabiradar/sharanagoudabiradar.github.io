@@ -1,215 +1,245 @@
-/* =========================================================
-   main.js — interactions for the resume website (jQuery)
-   ========================================================= */
-$(function () {
-  $("html").addClass("js-ready");   // enables scroll-reveal animations
+// main.js - jQuery code for my resume website
 
-  /* ---------- 1. Highlight the current page in the menu ---------- */
-  var page = location.pathname.split("/").pop() || "index.html";
-  $(".nav-links a").each(function () {
-    if ($(this).attr("href") === page) $(this).addClass("active");
-  });
+$(document).ready(function () {
 
-  /* ---------- 2. Mobile menu toggle ---------- */
-  $(".menu-toggle").on("click", function () {
-    $(".nav-links").toggleClass("open");
-    $(this).text($(".nav-links").hasClass("open") ? "✕" : "☰");
-  });
-  $(".nav-links a").on("click", function () {
-    $(".nav-links").removeClass("open");
-    $(".menu-toggle").text("☰");
-  });
+  // used by the css to start the scroll animation
+  $("body").addClass("js");
 
-  /* ---------- 3. Dark / light theme (remembered in localStorage) ---------- */
-  function setThemeIcon() {
-    $(".theme-toggle").text($("body").hasClass("light") ? "🌙" : "☀️");
+  // ----- light / dark theme -----
+  if (localStorage.getItem("theme") == "light") {
+    $("body").addClass("light");
+    $("#themeBtn").html('<i class="fa-solid fa-moon"></i>');
   }
-  setThemeIcon();
-  $(".theme-toggle").on("click", function () {
+
+  $("#themeBtn").click(function () {
     $("body").toggleClass("light");
-    try { localStorage.setItem("theme", $("body").hasClass("light") ? "light" : "dark"); } catch (e) {}
-    setThemeIcon();
+
+    if ($("body").hasClass("light")) {
+      localStorage.setItem("theme", "light");
+      $(this).html('<i class="fa-solid fa-moon"></i>');
+    } else {
+      localStorage.setItem("theme", "dark");
+      $(this).html('<i class="fa-solid fa-sun"></i>');
+    }
   });
 
-  /* ---------- 4. Navbar shadow + back-to-top on scroll ---------- */
-  function onScroll() {
-    var y = $(window).scrollTop();
-    $(".navbar").toggleClass("scrolled", y > 30);
-    if (y > 400) $("#toTop").fadeIn(200); else $("#toTop").fadeOut(200);
+  // ----- mobile menu -----
+  $("#menuBtn").click(function () {
+    $(".nav-links").toggleClass("open");
+  });
+
+  // ----- highlight the current page in the menu -----
+  var page = window.location.pathname.split("/").pop();
+  if (page == "") {
+    page = "index.html";
   }
-  $(window).on("scroll", onScroll);
-  onScroll();
-  $("#toTop").on("click", function () {
+  $(".nav-links a[href='" + page + "']").addClass("active");
+
+  // ----- navbar background and back to top button -----
+  $(window).scroll(function () {
+    if ($(this).scrollTop() > 50) {
+      $(".navbar").addClass("scrolled");
+    } else {
+      $(".navbar").removeClass("scrolled");
+    }
+
+    if ($(this).scrollTop() > 400) {
+      $("#topBtn").fadeIn();
+    } else {
+      $("#topBtn").fadeOut();
+    }
+  });
+
+  $("#topBtn").click(function () {
     $("html, body").animate({ scrollTop: 0 }, 600);
   });
 
-  /* ---------- 5. Typing effect (Home) ---------- */
-  var $typed = $("#typed");
-  if ($typed.length) {
-    var roles = ["Aspiring Software Developer", "Full-Stack Web Developer", "AI Enthusiast", "Problem Solver"];
-    var r = 0, c = 0, deleting = false;
-    (function type() {
-      var word = roles[r];
-      $typed.text(word.substring(0, c));
-      if (!deleting && c < word.length) { c++; setTimeout(type, 80); }
-      else if (!deleting) { deleting = true; setTimeout(type, 1600); }
-      else if (c > 0) { c--; setTimeout(type, 40); }
-      else { deleting = false; r = (r + 1) % roles.length; setTimeout(type, 300); }
-    })();
-  }
+  // ----- typing effect on home page -----
+  var words = ["Aspiring Software Developer", "Full-Stack Web Developer", "AI Enthusiast", "Problem Solver"];
+  var wordIndex = 0;
+  var letterIndex = 0;
+  var deleting = false;
 
-  /* ---------- 6. Scroll reveal, counters and skill bars ---------- */
-  function animateCounter($el) {
-    if ($el.data("done")) return;
-    $el.data("done", true);
-    var target = parseFloat($el.data("count")), dec = parseInt($el.data("dec"), 10) || 0,
-        suffix = $el.data("suffix") || "";
-    $({ n: 0 }).animate({ n: target }, {
-      duration: 1600, easing: "swing",
-      step: function (now) { $el.text(now.toFixed(dec) + suffix); },
-      complete: function () { $el.text(target.toFixed(dec) + suffix); }
-    });
-  }
+  function typeText() {
+    var word = words[wordIndex];
 
-  function fillBars($scope) {
-    $scope.find(".skill").each(function () {
-      var pct = $(this).data("pct");
-      $(this).find(".pct").text(pct + "%");
-      $(this).find(".bar-fill").css({ width: pct + "%", "--w": pct + "%" });
-    });
-  }
+    if (deleting) {
+      letterIndex--;
+    } else {
+      letterIndex++;
+    }
 
-  function inView($el) {
-    var top = $el.offset().top, winBottom = $(window).scrollTop() + $(window).height();
-    return top < winBottom - 60;
-  }
+    $("#typing").text(word.substring(0, letterIndex));
 
-  function reveal() {
-    $(".reveal:not(.show)").each(function () {
-      if (inView($(this))) $(this).addClass("show");
-    });
-    $(".num[data-count]").each(function () {
-      if (inView($(this))) animateCounter($(this));
-    });
-    var $panel = $(".tab-panel.active");
-    if ($panel.length && !$panel.data("filled") && inView($panel)) {
-      $panel.data("filled", true);
-      fillBars($panel);
+    if (!deleting && letterIndex == word.length) {
+      deleting = true;
+      setTimeout(typeText, 1500);   // wait before deleting
+    } else if (deleting && letterIndex == 0) {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      setTimeout(typeText, 300);
+    } else {
+      setTimeout(typeText, deleting ? 40 : 90);
     }
   }
-  $(window).on("scroll resize", reveal);
-  reveal();
 
-  /* Percent labels are visible even before bars animate */
-  $(".skill").each(function () { $(this).find(".pct").text($(this).data("pct") + "%"); });
+  if ($("#typing").length) {
+    typeText();
+  }
 
-  /* ---------- 7. Skill tabs ---------- */
-  $(".tab-btn").on("click", function () {
-    var id = "#tab-" + $(this).data("tab");
+  // ----- show sections, numbers and skill bars when scrolled to -----
+  function isVisible(element) {
+    var top = $(element).offset().top;
+    var bottom = $(window).scrollTop() + $(window).height();
+    return top < bottom - 50;
+  }
+
+  function fillBars(box) {
+    $(box).find(".skill").each(function () {
+      var percent = $(this).data("percent");
+      $(this).find(".skill-name span:last-child").text(percent + "%");
+      $(this).find(".bar div").css("width", percent + "%");
+    });
+  }
+
+  function countUp(element) {
+    var target = $(element).data("count");
+    var decimals = $(element).data("decimals") || 0;
+    var sign = $(element).data("sign") || "";
+
+    $({ value: 0 }).animate({ value: target }, {
+      duration: 1500,
+      step: function (now) {
+        $(element).text(now.toFixed(decimals) + sign);
+      },
+      complete: function () {
+        $(element).text(target.toFixed(decimals) + sign);
+      }
+    });
+  }
+
+  function checkScroll() {
+    $(".fade").each(function () {
+      if (isVisible(this)) {
+        $(this).addClass("show");
+      }
+    });
+
+    $(".num").each(function () {
+      if (isVisible(this) && !$(this).hasClass("done")) {
+        $(this).addClass("done");
+        countUp(this);
+      }
+    });
+
+    var box = $(".skill-box.active");
+    if (box.length && isVisible(box) && !box.hasClass("filled")) {
+      box.addClass("filled");
+      fillBars(box);
+    }
+  }
+
+  $(window).on("scroll resize", checkScroll);
+  checkScroll();
+
+  // ----- skill tabs -----
+  $(".tab-btn").click(function () {
     $(".tab-btn").removeClass("active");
     $(this).addClass("active");
-    $(".tab-panel").removeClass("active").find(".bar-fill").css("width", 0);
-    $(id).addClass("active").hide().fadeIn(300);
-    setTimeout(function () { fillBars($(id)); }, 50);
+
+    $(".skill-box").removeClass("active");
+    $(".bar div").css("width", "0");
+
+    var box = $("#" + $(this).data("tab"));
+    box.addClass("active").hide().fadeIn(300);
+    setTimeout(function () {
+      fillBars(box);
+    }, 50);
   });
 
-  /* ---------- 8. Project "Show features" toggle ---------- */
-  $(".toggle-more").on("click", function () {
-    var $btn = $(this), $more = $btn.siblings(".more");
-    $more.slideToggle(250, function () {
-      $btn.text($more.is(":visible") ? "Hide features ▴" : "Show features ▾");
+  // ----- show / hide project features -----
+  $(".more-btn").click(function () {
+    var button = $(this);
+    button.prev(".more").slideToggle(300, function () {
+      if ($(this).is(":visible")) {
+        button.text("Hide features");
+      } else {
+        button.text("Show features");
+      }
     });
   });
 
-  /* ---------- 9. Print / save as PDF ---------- */
-  $("#printBtn").on("click", function () {
-    $(".skill").each(function () {               // make every bar full before printing
-      $(this).find(".bar-fill").css("--w", $(this).data("pct") + "%");
+  // ----- print resume / bio-data -----
+  $("#printBtn").click(function () {
+    $(".skill-box").each(function () {
+      fillBars(this);
     });
     window.print();
   });
 
-  /* ---------- 10. Toast helper + placeholder links ---------- */
-  function toast(msg) {
-    $(".toast").stop(true, true).text(msg).fadeIn(200).delay(2200).fadeOut(400);
-  }
-  $(".todo-link").on("click", function (e) {
-    if ($(this).attr("href") === "#") { e.preventDefault(); toast("This profile link will be added soon."); }
+  // ----- contact form -----
+  $("#message").on("input", function () {
+    $("#count").text($(this).val().length + "/500");
   });
 
-  /* ---------- 11. Copy to clipboard (Contact) ---------- */
-  $(".copy-btn").on("click", function () {
-    var text = $($(this).data("copy")).text();
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(function () { toast("Copied: " + text); },
-                                               function () { toast("Copy failed — please select the text."); });
+  function showError(id, isWrong) {
+    if (isWrong) {
+      $("#" + id).parent().addClass("invalid");
     } else {
-      toast("Copy not supported — please select the text.");
+      $("#" + id).parent().removeClass("invalid");
     }
+    return !isWrong;
+  }
+
+  $("#contactForm").submit(function (e) {
+    e.preventDefault();
+
+    var name = $("#name").val().trim();
+    var email = $("#email").val().trim();
+    var phone = $("#phone").val().trim();
+    var reason = $("#reason").val();
+    var message = $("#message").val().trim();
+
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+    var phonePattern = /^[6-9][0-9]{9}$/;
+
+    var ok = true;
+    ok = showError("name", name.length < 3) && ok;
+    ok = showError("email", !emailPattern.test(email)) && ok;
+    ok = showError("phone", phone != "" && !phonePattern.test(phone)) && ok;
+    ok = showError("reason", reason == "") && ok;
+    ok = showError("message", message.length < 15) && ok;
+
+    if (!ok) {
+      return;
+    }
+
+    $("#successMsg").text("Thank you " + name + "! Your email app will open with the message. Press Send there to send it to me.").slideDown();
+
+    // the site has no server, so the message is sent through the visitor's email app
+    var body = message + "\n\nFrom: " + name + "\nEmail: " + email + "\nPhone: " + phone;
+    window.location.href = "mailto:sharanagoudabiradar15@gmail.com?subject=" +
+      encodeURIComponent("Portfolio - " + reason) + "&body=" + encodeURIComponent(body);
+
+    this.reset();
+    $("#count").text("0/500");
   });
 
-  /* ---------- 12. Contact form validation ---------- */
-  var $form = $("#contactForm");
-  if ($form.length) {
-    $("#message").on("input", function () { $("#count").text($(this).val().length); });
+  // ----- year in footer, today's date and age on bio-data -----
+  var today = new Date();
+  $("#year").text(today.getFullYear());
 
-    var rules = {
-      name: function (v) { return /^[A-Za-z][A-Za-z .'-]{2,}$/.test(v); },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
-      phone: function (v) { return v === "" || /^(\+91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/\s/g, "")); },
-      subject: function (v) { return v !== ""; },
-      message: function (v) { return v.length >= 15; }
-    };
+  var months = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
+  $("#today").text(today.getDate() + " " + months[today.getMonth()] + " " + today.getFullYear());
 
-    function check($input) {
-      var ok = rules[$input.attr("name")]($.trim($input.val()));
-      $input.closest(".field").toggleClass("error", !ok);
-      return ok;
-    }
-
-    $form.find("input, select, textarea").on("blur change", function () { check($(this)); });
-
-    $form.on("submit", function (e) {
-      e.preventDefault();
-      var valid = true;
-      $form.find("input, select, textarea").each(function () { if (!check($(this))) valid = false; });
-      if (!valid) {
-        $form.find(".error").first().find("input, select, textarea").trigger("focus");
-        return;
-      }
-      var name = $.trim($("#name").val()),
-          subject = $("#subject").val(),
-          body = $.trim($("#message").val()) + "\n\n— " + name + "\n" + $.trim($("#email").val()) +
-                 ($.trim($("#phone").val()) ? "\n" + $.trim($("#phone").val()) : "");
-
-      $("#formSuccess")
-        .html("✅ Thank you, <b>" + $("<i>").text(name).html() + "</b>! Your email app is opening with the message ready. " +
-              "Press <b>Send</b> there to deliver it to sharanagoudabiradar15@gmail.com.")
-        .hide().slideDown(300);
-
-      // A static site has no mail server, so hand the message to the visitor's email app.
-      window.location.href = "mailto:sharanagoudabiradar15@gmail.com" +
-        "?subject=" + encodeURIComponent("[Portfolio] " + subject) +
-        "&body=" + encodeURIComponent(body);
-
-      $form[0].reset();
-      $("#count").text(0);
-    });
+  // date of birth: 5 July 2006
+  var dob = new Date(2006, 6, 5);
+  var age = today.getFullYear() - dob.getFullYear();
+  if (today.getMonth() < dob.getMonth() ||
+     (today.getMonth() == dob.getMonth() && today.getDate() < dob.getDate())) {
+    age--;
   }
+  $("#age").text(age + " years");
 
-  /* ---------- 13. Dates (footer year, bio-data date) ---------- */
-  var now = new Date();
-  $(".year").text(now.getFullYear());
-  $("#today").text(now.toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" }));
-
-  /* Age on the bio-data page, worked out from the date of birth so it stays correct every year */
-  var $age = $("#age");
-  if ($age.length && $age.data("dob")) {
-    var p = String($age.data("dob")).split("-"),            // "YYYY-MM-DD"
-        dob = new Date(+p[0], +p[1] - 1, +p[2]),
-        years = now.getFullYear() - dob.getFullYear();
-    if (now.getMonth() < dob.getMonth() ||
-        (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) years--;
-    $age.text(years + " years");
-  }
 });
