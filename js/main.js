@@ -201,4 +201,15 @@ $(function () {
   var now = new Date();
   $(".year").text(now.getFullYear());
   $("#today").text(now.toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" }));
+
+  /* Age on the bio-data page, worked out from the date of birth so it stays correct every year */
+  var $age = $("#age");
+  if ($age.length && $age.data("dob")) {
+    var p = String($age.data("dob")).split("-"),            // "YYYY-MM-DD"
+        dob = new Date(+p[0], +p[1] - 1, +p[2]),
+        years = now.getFullYear() - dob.getFullYear();
+    if (now.getMonth() < dob.getMonth() ||
+        (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate())) years--;
+    $age.text(years + " years");
+  }
 });
