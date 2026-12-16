@@ -1,162 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sharanagouda Biradar | Home</title>
-  <meta name="description" content="Portfolio and resume of Sharanagouda Biradar, B.E. Computer Science & Engineering student at Bangalore Institute of Technology.">
-  <meta name="google-site-verification" content="4p0lPN-KKnkJ7339L7YtPZ9Kh2SingRcidJoECsaJIA" />
-  <link rel="canonical" href="https://sharanagoudabiradar.github.io/">
-  <link rel="icon" href="images/profile.jpg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharanagouda Biradar | Portfolio</title>
+    <meta name="description" content="Portfolio of Sharanagouda Biradar, B.E. Computer Science & Engineering student at Bangalore Institute of Technology, Bengaluru.">
+    <meta name="google-site-verification" content="4p0lPN-KKnkJ7339L7YtPZ9Kh2SingRcidJoECsaJIA" />
+    <link rel="canonical" href="https://sharanagoudabiradar.github.io/">
+    <link rel="icon" href="images/profile.jpg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- navbar -->
-  <header class="navbar">
-    <div class="container">
-      <a href="index.html" class="logo">Sharanagouda<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="resume.html">Resume</a></li>
-        <li><a href="biodata.html">Bio-data</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <div class="nav-buttons">
-        <button class="icon-btn" id="themeBtn" title="Change theme"><i class="fa-solid fa-sun"></i></button>
-        <button class="icon-btn" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
-      </div>
-    </div>
-  </header>
+    <header>
+        <nav>
+            <h2 class="logo">Sharanagouda Biradar</h2>
 
-  <!-- hero section -->
-  <section class="hero">
-    <div class="container">
-      <div>
-        <p class="hello">Hello, I'm</p>
-        <h1>Sharanagouda Biradar</h1>
-        <p class="typing"><span id="typing"></span><span class="cursor">|</span></p>
-        <p class="hero-text">B.E. Computer Science &amp; Engineering student at Bangalore Institute of Technology, Bengaluru. I like building real-world applications in full-stack web development and artificial intelligence.</p>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="biodata.html">Bio-data</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <div class="buttons">
-          <a href="resume.html" class="btn btn-primary">View My Resume</a>
-          <a href="contact.html" class="btn btn-outline">Contact Me</a>
-        </div>
+    <main>
+        <section class="hero">
+            <img src="images/profile.jpg" alt="Sharanagouda Biradar" class="profile-pic">
 
-        <div class="socials">
-          <a href="https://github.com/sharanagoudabiradar" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="mailto:sharanagoudabiradar15@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="tel:+917483786251" title="Phone"><i class="fa-solid fa-phone"></i></a>
-        </div>
-      </div>
+            <h3>Hello, I'm</h3>
+            <h1>Sharanagouda Biradar</h1>
+            <h2>Computer Science &amp; Engineering Student</h2>
 
-      <div class="photo-box">
-        <img src="images/profile.jpg" alt="Sharanagouda Biradar">
-        <div class="badge badge1"><b>8.24</b>CGPA</div>
-        <div class="badge badge2"><b>4+</b>Projects</div>
-      </div>
-    </div>
-  </section>
+            <p>
+                I am a Computer Science student at Bangalore
+                Institute of Technology, Bengaluru, interested in
+                software development, artificial intelligence and
+                full-stack web development.
+            </p>
 
-  <!-- marks -->
-  <section class="section-alt">
-    <div class="container stats">
-      <div class="stat fade">
-        <div class="num" data-count="8.24" data-decimals="2">0</div>
-        <p>CGPA (up to Sem 4)</p>
-      </div>
-      <div class="stat fade">
-        <div class="num" data-count="98.88" data-decimals="2" data-sign="%">0</div>
-        <p>SSLC</p>
-      </div>
-      <div class="stat fade">
-        <div class="num" data-count="95.16" data-decimals="2" data-sign="%">0</div>
-        <p>PUC</p>
-      </div>
-      <div class="stat fade">
-        <div class="num" data-count="7">0</div>
-        <p>Certifications</p>
-      </div>
-    </div>
-  </section>
+            <a href="resume.html" class="btn">View Resume</a>
+            <a href="biodata.html" class="btn btn-outline">View Bio-data</a>
+        </section>
+    </main>
 
-  <!-- about me -->
-  <section>
-    <div class="container">
-      <div class="section-title fade">
-        <span>Get to know me</span>
-        <h2>About Me</h2>
-      </div>
+    <footer>
+        <p>&copy; <span id="year">2026</span> Sharanagouda Biradar. All rights reserved.</p>
+    </footer>
 
-      <div class="two-col">
-        <div class="fade">
-          <h3>Building software that solves real problems</h3>
-          <p class="muted">I am a third-year Computer Science and Engineering student at Bangalore Institute of Technology, Bengaluru. I am interested in software development, artificial intelligence, problem-solving and full-stack web development.</p>
-          <p class="muted">I enjoy building real-world applications and trying out new technologies. Some of my recent work is a hospital appointment and queue system, an AI voice assistant and an AI library assistant using the Model Context Protocol.</p>
-          <a href="resume.html#projects" class="btn btn-outline">See my projects</a>
-        </div>
+    <script src="js/jquery.js"></script>
+    <script src="js/script.js"></script>
 
-        <div class="card fade">
-          <ul class="info-list">
-            <li><i class="fa-solid fa-graduation-cap"></i><div><small>Studying</small><span>B.E. CSE, BIT (VTU) 2024 - 2028</span></div></li>
-            <li><i class="fa-solid fa-location-dot"></i><div><small>Location</small><span>Bengaluru, Karnataka, India</span></div></li>
-            <li><i class="fa-solid fa-envelope"></i><div><small>Email</small><span>sharanagoudabiradar15@gmail.com</span></div></li>
-            <li><i class="fa-solid fa-phone"></i><div><small>Phone</small><span>+91 74837 86251</span></div></li>
-            <li><i class="fa-solid fa-language"></i><div><small>Languages</small><span>Kannada, English</span></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- interests -->
-  <section class="section-alt">
-    <div class="container">
-      <div class="section-title fade">
-        <span>What I work on</span>
-        <h2>Areas of Interest</h2>
-      </div>
-
-      <div class="three-cards">
-        <div class="card feature fade">
-          <i class="fa-solid fa-globe"></i>
-          <h3>Full-Stack Web Development</h3>
-          <p>Responsive websites with HTML, CSS and React.js, and back ends with Node.js, Express.js and REST APIs.</p>
-        </div>
-        <div class="card feature fade">
-          <i class="fa-solid fa-robot"></i>
-          <h3>Artificial Intelligence</h3>
-          <p>Voice assistants and AI agents using Python, local LLMs with Ollama and the Model Context Protocol (MCP).</p>
-        </div>
-        <div class="card feature fade">
-          <i class="fa-solid fa-puzzle-piece"></i>
-          <h3>Problem Solving</h3>
-          <p>Data structures and algorithms in C++, Java and Python. Certified in problem solving and SQL on HackerRank.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container center fade">
-      <h2>Want to know more?</h2>
-      <p class="muted">Check my education, skills, projects and certifications, or see my bio-data.</p>
-      <div class="buttons" style="justify-content: center;">
-        <a href="resume.html" class="btn btn-primary">Resume</a>
-        <a href="biodata.html" class="btn btn-outline">Bio-data</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; <span id="year"></span> Sharanagouda Biradar | Made with HTML, CSS, JavaScript and jQuery</p>
-  </footer>
-
-  <button id="topBtn" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>

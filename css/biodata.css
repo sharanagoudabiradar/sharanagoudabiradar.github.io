@@ -1,0 +1,201 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #eeeeee;
+    font-family: "Times New Roman", serif;
+    color: black;
+}
+
+/* Bio-data document */
+
+.biodata-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: white;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Main heading */
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0 0 25px;
+}
+
+/* Photo */
+
+.photo {
+    display: block;
+    width: 130px;
+    height: 160px;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border: 1px solid black;
+}
+
+/* Bio-data table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+th {
+    width: 30%;
+    background-color: #f2f2f2;
+}
+
+/* the education table has headings on top, so no fixed width */
+section th {
+    width: auto;
+}
+
+/* Section headings */
+
+section {
+    margin-top: 25px;
+}
+
+h2 {
+    font-size: 18px;
+    text-transform: uppercase;
+    border-bottom: 1px solid black;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin: 5px 0;
+}
+
+/* Email link */
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Declaration */
+
+#declaration {
+    display: none;
+    margin-top: 12px;
+}
+
+#toggleDeclaration {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* Place, date and signature */
+
+.sign-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+}
+
+.signature {
+    text-align: right;
+}
+
+/* Buttons */
+
+.biodata-actions {
+    text-align: center;
+    margin: 20px;
+}
+
+button,
+.btn {
+    display: inline-block;
+    background-color: #222222;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #444444;
+    text-decoration: none;
+}
+
+/* Responsive design */
+
+@media screen and (max-width: 600px) {
+
+    .biodata-container {
+        margin: 10px;
+        padding: 20px;
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+/* Print settings */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+
+    body {
+        background-color: white;
+    }
+
+    .biodata-container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .biodata-actions,
+    #toggleDeclaration {
+        display: none;
+    }
+
+    #declaration {
+        display: block !important;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}

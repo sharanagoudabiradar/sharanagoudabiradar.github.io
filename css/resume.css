@@ -1,0 +1,211 @@
+/* General settings */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #eeeeee;
+    color: black;
+    font-family: "Times New Roman", serif;
+}
+
+/* Resume document */
+
+.resume-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px 36px;
+    background-color: white;
+    font-size: 15px;
+    line-height: 1.3;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Resume heading */
+
+.resume-heading {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.resume-heading h1 {
+    font-size: 34px;
+    font-variant: small-caps;
+    font-weight: normal;
+    margin: 0 0 5px;
+}
+
+/* Contact information */
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Section headings */
+
+.resume-section {
+    margin-top: 12px;
+}
+
+.resume-section h2 {
+    font-size: 17px;
+    text-transform: uppercase;
+    border-bottom: 1px solid black;
+    margin: 0 0 5px;
+    padding-bottom: 2px;
+}
+
+.resume-section h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.resume-section p {
+    margin: 0 0 2px;
+}
+
+/* Education */
+
+.education-item {
+    margin-bottom: 6px;
+}
+
+.resume-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Projects */
+
+.project-item {
+    margin-bottom: 8px;
+}
+
+.project-item ul,
+.plain-list {
+    margin: 3px 0;
+    padding-left: 20px;
+}
+
+.technologies {
+    font-style: italic;
+}
+
+/* Skills */
+
+.skill-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.skill-row strong {
+    flex: 0 0 215px;
+}
+
+.skill-row span {
+    flex: 1;
+}
+
+/* Buttons */
+
+.resume-actions {
+    text-align: center;
+    margin: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #222222;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 5px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #444444;
+    text-decoration: none;
+}
+
+/* Mobile responsive design */
+
+@media screen and (max-width: 600px) {
+
+    .resume-container {
+        margin: 10px;
+        padding: 18px;
+        font-size: 14px;
+    }
+
+    .resume-heading h1 {
+        font-size: 27px;
+    }
+
+    .resume-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .skill-row {
+        flex-wrap: wrap;
+    }
+
+    .skill-row strong,
+    .skill-row span {
+        flex-basis: 100%;
+    }
+}
+
+/* Print settings */
+
+@page {
+    size: A4;
+    margin: 10mm;
+}
+
+@media print {
+
+    body {
+        background-color: white;
+    }
+
+    .resume-actions {
+        display: none;
+    }
+
+    .resume-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        font-size: 11pt;
+    }
+
+    .education-item,
+    .project-item,
+    .skill-row {
+        break-inside: avoid;
+    }
+}

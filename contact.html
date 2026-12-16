@@ -1,121 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sharanagouda Biradar | Contact</title>
-  <meta name="description" content="Contact Sharanagouda Biradar for internships, projects and collaboration.">
-  <link rel="canonical" href="https://sharanagoudabiradar.github.io/contact.html">
-  <link rel="icon" href="images/profile.jpg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Sharanagouda Biradar</title>
+    <meta name="description" content="Contact Sharanagouda Biradar.">
+    <link rel="canonical" href="https://sharanagoudabiradar.github.io/contact.html">
+    <link rel="icon" href="images/profile.jpg">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- navbar -->
-  <header class="navbar">
-    <div class="container">
-      <a href="index.html" class="logo">Sharanagouda<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="resume.html">Resume</a></li>
-        <li><a href="biodata.html">Bio-data</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-      <div class="nav-buttons">
-        <button class="icon-btn" id="themeBtn" title="Change theme"><i class="fa-solid fa-sun"></i></button>
-        <button class="icon-btn" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
-      </div>
-    </div>
-  </header>
+    <header>
+        <nav>
+            <h2 class="logo">Sharanagouda Biradar</h2>
 
-  <div class="page-header">
-    <div class="container">
-      <a href="index.html" class="small-link">Home</a> <span class="small-link">/ Contact</span>
-      <h1>Let's Connect</h1>
-      <p class="muted">I am open to internships, projects and collaboration. Send me a message and I will reply soon.</p>
-    </div>
-  </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="biodata.html">Bio-data</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <section>
-    <div class="container contact-grid">
+    <main>
+        <section class="contact-box">
+            <h1>Contact Me</h1>
 
-      <!-- contact details -->
-      <div class="card fade">
-        <h3>Contact Information</h3>
-        <p class="muted">You can reach me by email or phone.</p>
-        <ul class="info-list">
-          <li><i class="fa-solid fa-envelope"></i><div><small>Email</small><span>sharanagoudabiradar15@gmail.com</span></div></li>
-          <li><i class="fa-solid fa-phone"></i><div><small>Phone</small><span>+91 74837 86251</span></div></li>
-          <li><i class="fa-solid fa-building-columns"></i><div><small>College email</small><span>1bi24cs185@bit-bangalore.edu.in</span></div></li>
-          <li><i class="fa-solid fa-location-dot"></i><div><small>Location</small><span>Bengaluru, Karnataka, India</span></div></li>
-        </ul>
-        <div class="socials">
-          <a href="https://github.com/sharanagoudabiradar" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="mailto:sharanagoudabiradar15@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="tel:+917483786251" title="Phone"><i class="fa-solid fa-phone"></i></a>
-        </div>
-      </div>
+            <p class="contact-details">
+                Email: <a href="mailto:sharanagoudabiradar15@gmail.com">sharanagoudabiradar15@gmail.com</a><br>
+                Phone: <a href="tel:+917483786251">+91 74837 86251</a><br>
+                GitHub: <a href="https://github.com/sharanagoudabiradar" target="_blank" rel="noopener noreferrer">sharanagoudabiradar</a><br>
+                Bengaluru, Karnataka, India
+            </p>
 
-      <!-- contact form -->
-      <div class="card fade">
-        <h3>Send a Message</h3>
-        <div id="successMsg"></div>
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your name">
+                    <p class="error" id="nameError">Please enter your name.</p>
+                </div>
 
-        <form id="contactForm" novalidate>
-          <div class="row">
-            <div class="field">
-              <label for="name">Name *</label>
-              <input type="text" id="name" placeholder="Your name">
-              <span class="error">Please enter your name (at least 3 letters).</span>
-            </div>
-            <div class="field">
-              <label for="email">Email *</label>
-              <input type="email" id="email" placeholder="you@example.com">
-              <span class="error">Please enter a valid email.</span>
-            </div>
-          </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com">
+                    <p class="error" id="emailError">Please enter a valid email.</p>
+                </div>
 
-          <div class="row">
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" placeholder="10 digit mobile number">
-              <span class="error">Enter a valid 10 digit mobile number.</span>
-            </div>
-            <div class="field">
-              <label for="reason">Reason *</label>
-              <select id="reason">
-                <option value="">Select</option>
-                <option>Internship / Job</option>
-                <option>Project collaboration</option>
-                <option>Feedback</option>
-                <option>Other</option>
-              </select>
-              <span class="error">Please select a reason.</span>
-            </div>
-          </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Write your message"></textarea>
+                    <p class="error" id="messageError">Message should be at least 10 characters.</p>
+                </div>
 
-          <div class="field">
-            <label for="message">Message * <span id="count">0/500</span></label>
-            <textarea id="message" rows="5" maxlength="500" placeholder="Write your message"></textarea>
-            <span class="error">Message should be at least 15 characters.</span>
-          </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
 
-          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
-        </form>
-      </div>
+            <p id="formMessage"></p>
+        </section>
+    </main>
 
-    </div>
-  </section>
+    <footer>
+        <p>&copy; <span id="year">2026</span> Sharanagouda Biradar. All rights reserved.</p>
+    </footer>
 
-  <footer>
-    <p>&copy; <span id="year"></span> Sharanagouda Biradar | Made with HTML, CSS, JavaScript and jQuery</p>
-  </footer>
+    <script src="js/jquery.js"></script>
+    <script src="js/script.js"></script>
 
-  <button id="topBtn" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>
